@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: my-nginx-app
+  namespace: argocd
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default  # Use 'default' or your target namespace
+  source:
+    repoURL: 'https://github.com/prathmesh-rajmane/Argocd-test.git'
+    targetRevision: HEAD
+    path: k8s
+  project: default
+  syncPolicy:
+    automated:        # Optional: automatically sync changes
+      prune: true
+      selfHeal: true
